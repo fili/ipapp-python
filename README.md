@@ -1,6 +1,6 @@
-# ipapp • v4.0.6
+# ipapp • v4.1.0
 
-Tiny **stdlib-only** client for [ip.app](https://ip.app). No dependencies on third party packages.
+Tiny **stdlib-only** client for [103.eu](https://103.eu). No dependencies on third party packages.
 Query your public IP address, ASN data, location, timezone, and more — programmatically *or* from the command line.
 
 ---
@@ -49,7 +49,7 @@ print(ipapp.get_ip())          # → "203.0.113.42"
 ### Public IP via HEAD (fastest)
 ```python
 import ipapp
-print(ipapp.get_ip(head=True))     # "203.0.113.42" via X-Ipapp-Ip header
+print(ipapp.get_ip(head=True))     # "203.0.113.42" via X-103eu-Ip header
 ```
 
 ### ASN (plain-text)
@@ -218,8 +218,8 @@ pipx reinstall ipapp
 
 - **PyPI**: https://pypi.org/project/ipapp/
 - **GitHub**: https://github.com/fili/ipapp-python
-- **IP.app API**: https://ip.app
-- **IP.app API Documentation**: https://github.com/fili/ip.app
+- **103.eu API**: https://103.eu
+- **103.eu API Documentation**: https://github.com/fili/ip.app
 
 ---
 

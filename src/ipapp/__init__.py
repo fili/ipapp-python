@@ -1,7 +1,7 @@
 ### `src/ipapp/__init__.py`
 
 """
-ipapp – tiny client for the ip.app service.
+ipapp – tiny client for the 103.eu service.
 """
 
 from .client import (
@@ -20,4 +20,4 @@ __all__ = [
     "get_location",
 ]
 
-__version__ = "4.0.6"
+__version__ = "4.1.0"

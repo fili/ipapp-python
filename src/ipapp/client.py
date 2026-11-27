@@ -21,17 +21,17 @@ from urllib import request as _req
 from urllib.error import HTTPError, URLError
 
 # constants (existing ones in your file)
-_BASE_URL = "https://ip.app"
+_BASE_URL = "https://103.eu"
 _TIMEOUT = 5
-_IP_HDR = "x-ipapp-ip"
-_IP_VER_HDR = "x-ipapp-ip-version"
-_TZ_HDR = "x-ipapp-tz"
-_ASN_HDR = "x-ipapp-asn"
+_IP_HDR = "x-103eu-ip"
+_IP_VER_HDR = "x-103eu-ip-version"
+_TZ_HDR = "x-103eu-tz"
+_ASN_HDR = "x-103eu-asn"
 UNKNOWN = "unknown"
 
 
 class IPAppError(RuntimeError):
-    """Raised when ip.app cannot be reached or returns invalid data."""
+    """Raised when 103.eu cannot be reached or returns invalid data."""
 
 
 def _convert_numeric_booleans(data: Any) -> Any:
@@ -63,7 +63,7 @@ def _fetch(
     json        : append '?format=json' and JSON-decode body
     head        : send HEAD instead of GET and read only headers
     header      : if *head* return just this header's value
-    include_ip  : when GET+JSON, merge x-ipapp-ip(+version) headers
+    include_ip  : when GET+JSON, merge x-103eu-ip(+version) headers
     strict      : raise `IPAppError` when the IP value is missing/Unknown
 
     Notes
@@ -81,7 +81,7 @@ def _fetch(
         url += ("&" if "?" in path else "?") + "format=json"
 
     req = _req.Request(url, method="HEAD" if head else "GET")
-    req.add_header("User-Agent", "ipapp-python/4.0.6")
+    req.add_header("User-Agent", "ipapp-python/4.1.0")
 
     try:
         with _req.urlopen(req, timeout=_TIMEOUT) as resp:
@@ -185,7 +185,7 @@ def get_ip(
     ── Modes ──────────────────────────────────────────────────────────────
     • Plain text          -> "203.0.113.42" / None / raise
     • JSON (json=True)    -> {"ip": "..."}   / {"ip": None}
-    • Header (head=True)  -> value of X-Ipapp-Ip header
+    • Header (head=True)  -> value of X-103eu-Ip header
 
     *strict*:
         Raise IPAppError instead of returning None when the
@@ -232,12 +232,12 @@ def get_tz(
 ):  # noqa: A002
     """Return timezone string (or dict in JSON mode).
 
-    The returned value is the timezone string as reported by ip.app.
+    The returned value is the timezone string as reported by 103.eu.
 
     Modes
     -----
     • JSON body  (default)          -> dict from response body
-    • HEAD-only  (head=True)        -> dict built from X-Ipapp-* response lines
+    • HEAD-only  (head=True)        -> dict built from X-103eu-* response lines
     • Plain text (json=False)       -> raw plain-text dump
 
     *include_ip*   merges caller IP into the JSON body.
@@ -294,12 +294,12 @@ def get_location(
     strict: bool = False,
 ):  # noqa: A002
     """
-    Return the request location seen by ip.app.
+    Return the request location seen by 103.eu.
 
     Modes
     -----
     • JSON body  (default)          -> dict from response body
-    • HEAD-only  (head=True)        -> dict built from x-ipapp-* response lines
+    • HEAD-only  (head=True)        -> dict built from x-103eu-* response lines
     • Plain text (json=False)       -> raw plain-text dump
 
     *include_ip*   merges caller IP into the JSON body.
@@ -317,11 +317,11 @@ def get_location(
         )
 
         prefixes = [
-            "x-ipapp-loc-",
+            "x-103eu-loc-",
         ]
         # if include_ip is True, add the IP and IP version headers
         if include_ip:
-            prefixes.append('x-ipapp-')
+            prefixes.append('x-103eu-')
 
         result: dict[str, str] = {}
 
@@ -334,7 +334,7 @@ def get_location(
                     break
 
         if strict and not result:
-            raise IPAppError("no x-ipapp-* request headers found")
+            raise IPAppError("no x-103eu-* request headers found")
         return _convert_numeric_booleans(result)
 
     # Returns the location in JSON mode with or without caller IP
@@ -366,7 +366,7 @@ def get_asn(
     Modes
     -----
     • JSON body  (default)          -> dict from response body
-    • HEAD-only  (head=True)        -> dict built from X-Ipapp-* response lines
+    • HEAD-only  (head=True)        -> dict built from X-103eu-* response lines
     • Plain text (json=False)       -> raw plain-text dump
 
     *include_ip*   merges caller IP into the JSON body.

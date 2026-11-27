@@ -113,9 +113,9 @@ def test_tz_json_include_ip_unknown(monkeypatch):
 
 def test_tz_head_include_ip(monkeypatch):
     hdr = {
-        "x-ipapp-tz": "UTC",
-        "x-ipapp-ip": "2.2.2.2",
-        "x-ipapp-ip-version": "4",
+        "x-103eu-tz": "UTC",
+        "x-103eu-ip": "2.2.2.2",
+        "x-103eu-ip-version": "4",
     }
     monkeypatch.setattr(client, "_fetch", smart_stub(hdr))
     out = ipapp.get_tz(head=True, include_ip=True)
@@ -131,7 +131,7 @@ def test_tz_include_ip_plain_ignored(monkeypatch):
 # get_location  (6 tests)
 # ---------------------------------------------------------------------------
 def test_location_head(monkeypatch):
-    hdr = {"x-ipapp-loc-city": "Berlin", "x-ipapp-loc-country": "DE"}
+    hdr = {"x-103eu-loc-city": "Berlin", "x-103eu-loc-country": "DE"}
     monkeypatch.setattr(client, "_fetch", smart_stub(hdr))
     out = ipapp.get_location(head=True)
     assert out == {"city": "Berlin", "country": "DE"}
@@ -139,9 +139,9 @@ def test_location_head(monkeypatch):
 
 def test_location_head_include_ip(monkeypatch):
     hdr = {
-        "x-ipapp-location-city": "Paris",
-        "x-ipapp-ip": "3.3.3.3",
-        "x-ipapp-ip-version": "4",
+        "x-103eu-location-city": "Paris",
+        "x-103eu-ip": "3.3.3.3",
+        "x-103eu-ip-version": "4",
     }
     monkeypatch.setattr(client, "_fetch", smart_stub(hdr))
     out = ipapp.get_location(head=True, include_ip=True)
@@ -178,9 +178,9 @@ def test_asn_plain(monkeypatch):
 
 def test_asn_head_include_ip(monkeypatch):
     hdr = {
-        "x-ipapp-asn": "AS424242",
-        "x-ipapp-ip": "5.5.5.5",
-        "x-ipapp-ip-version": "4",
+        "x-103eu-asn": "AS424242",
+        "x-103eu-ip": "5.5.5.5",
+        "x-103eu-ip-version": "4",
     }
     monkeypatch.setattr(client, "_fetch", smart_stub(hdr))
     out = ipapp.get_asn(head=True, include_ip=True)
@@ -227,9 +227,9 @@ def test_boolean_conversion_string_1(monkeypatch):
 
 def test_boolean_conversion_head_mode(monkeypatch):
     hdr = {
-        "x-ipapp-asn": "AS12345",
-        "x-ipapp-ip": "1.2.3.4",
-        "x-ipapp-ip-version": "4",
+        "x-103eu-asn": "AS12345",
+        "x-103eu-ip": "1.2.3.4",
+        "x-103eu-ip-version": "4",
         "is_eu_country": "1"
     }
     monkeypatch.setattr(client, "_fetch", smart_stub(hdr))
@@ -239,9 +239,9 @@ def test_boolean_conversion_head_mode(monkeypatch):
 
 def test_boolean_conversion_location_head(monkeypatch):
     hdr = {
-        "x-ipapp-loc-city": "Berlin",
-        "x-ipapp-loc-country": "DE",
-        "x-ipapp-loc-is_eu_country": "1"
+        "x-103eu-loc-city": "Berlin",
+        "x-103eu-loc-country": "DE",
+        "x-103eu-loc-is_eu_country": "1"
     }
     monkeypatch.setattr(client, "_fetch", smart_stub(hdr))
     result = ipapp.get_location(head=True)

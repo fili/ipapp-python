@@ -21,7 +21,7 @@ def _pretty(obj: Any) -> str:
 
 
 def main(argv: list[str] | None = None) -> None:  # noqa: D401
-    parser = argparse.ArgumentParser(prog="ipapp", description="Query ip.app")
+    parser = argparse.ArgumentParser(prog="ipapp", description="Query 103.eu")
     sub = parser.add_subparsers(dest="cmd")
 
     # ip
